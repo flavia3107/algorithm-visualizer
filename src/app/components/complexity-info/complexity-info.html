@@ -1,20 +1,19 @@
 @let algorithm = activeAlgorithm();
 <div class="flex-column main-container ">
 	<div class="details">
-		<h5 class="title"> Time Complexity</h5>
 		<div class="complexity-details flex-row space-between">
 			@for(item of complexityItem; track item) {
-			<p class="flex-row item middle">
-				<label>{{item}}: </label>
+			<p class="flex-row item middle space-between">
+				<label>Time: {{item}} </label>
 				<strong class="value">{{algorithm.timeComplexity[item]}}</strong>
 			</p>
 			}
+			<p class="flex-row item middle space-between">
+				<label>Space: Auxillary </label>
+				<strong class="value">{{algorithm.spaceComplexity}}</strong>
+			</p>
 		</div>
 	</div>
-	<h5 class="flex-column space-between">
-		<span class="title">Space Complexity:</span>
-		<span class="value">{{algorithm.spaceComplexity}}</span>
-	</h5>
 </div>
 
 <!-- to do: better layout/design -->
