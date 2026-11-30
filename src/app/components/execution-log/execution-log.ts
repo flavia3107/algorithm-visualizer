@@ -29,10 +29,10 @@ export class ExecutionLog {
 
     if (this._manager.isPlaying()) {
       const timerId = setInterval(() => {
-        this.elapsedMs.update(t => t + 50);
+        this.elapsedMs.update(t => t + 1);
         const currentIndex = this._manager.currentStepIndex();
         this.stepTimestamps.update(timestamps => (timestamps[currentIndex] === undefined) ? { ...timestamps, [currentIndex]: this.elapsedMs() } : timestamps);
-      }, 50);
+      }, 1);
       onCleanup(() => clearInterval(timerId));
     }
   }
